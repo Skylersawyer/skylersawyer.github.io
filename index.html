@@ -1,572 +1,312 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apni Chhat Apna Ghar - Application Status Checker (Unofficial)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aniimo controller fix for Steam and Windows 2026: Steam Input recovery, Xbox and DualSense profiles, native gamepad troubleshooting, button layouts, and input backup.">
+  <meta name="keywords" content="aniimo,aniimo-2026,button-layout,controller,dualsense,gamepad,gaming,input-recovery,pc,profiles,steam-input,troubleshooting,utility,windows,xbox-controller">
+  <meta name="author" content="Skylersawyer">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="🎮 aniimo-steam-input-controller-recovery - Fix Your Controller in Minutes">
+  <meta property="og:description" content="Aniimo controller fix for Steam and Windows 2026: Steam Input recovery, Xbox and DualSense profiles, native gamepad troubleshooting, button layouts, and input backup.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Skylersawyer/aniimo-steam-input-controller-recovery">
+  <title>🎮 aniimo-steam-input-controller-recovery - Fix Your Controller in Minutes</title>
   <style>
-    :root {
-      --green-dark: #0a4722;
-      --green-mid: #0e632f;
-      --green-brand: #007a33;
-      --green-border: #0b7a38;
-      --bg-page: #f0f3f1;
-      --text-main: #111827;
-      --text-muted: #4b5563;
-      --line: #d9e0dc;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background-color: var(--bg-page);
-      background-image: radial-gradient(#d8e0db 0.8px, transparent 0.8px);
-      background-size: 18px 18px;
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Header Banner */
-    .top-banner {
-      background:
-        linear-gradient(105deg, rgba(8, 60, 28, 0.94) 0%, rgba(15, 92, 42, 0.88) 55%, rgba(8, 60, 28, 0.95) 100%),
-        repeating-linear-gradient(30deg, #0b4c23 0, #0b4c23 18px, #0f5f2c 18px, #0f5f2c 36px);
-      color: #ffffff;
-      border-bottom: 3px solid #d4af37;
-      padding: 14px 24px;
-    }
-    .banner-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-titles h1 {
-      margin: 0;
-      font-size: clamp(1.15rem, 2.5vw, 1.7rem);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-    .brand-titles p {
-      margin: 3px 0 0;
-      font-size: clamp(0.75rem, 1.4vw, 0.95rem);
-      font-weight: 500;
-      letter-spacing: 0.6px;
-      opacity: 0.95;
-      text-transform: uppercase;
-    }
-    .brand-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .urdu-badge {
-      background: #0b5d2b;
-      border: 1.5px solid #e5b82e;
-      border-radius: 6px;
-      padding: 4px 12px;
-      font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: 1rem;
-      color: #ffffff;
-      line-height: 1.9;
-    }
-
-    main {
-      width: min(1040px, calc(100% - 28px));
-      margin: 22px auto 36px;
-      flex: 1;
-    }
-
-    /* Unofficial Warning Banner */
-    .disclaimer-banner {
-      background: #fff8e1;
-      border: 1.5px solid #f59e0b;
-      border-left: 6px solid #d97706;
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin-bottom: 18px;
-      color: #78350f;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-    .disclaimer-banner strong {
-      color: #92400e;
-    }
-
-    /* Input Box Above Output */
-    .search-box {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-top: 4px solid var(--green-brand);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    }
-    .search-box h2 {
-      margin: 0 0 6px;
-      font-size: 1.08rem;
-      color: var(--green-dark);
-    }
-    .search-sub {
-      margin: 0 0 14px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      align-items: end;
-    }
-    .field-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #1f2937;
-    }
-    .field-group input {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-      font-size: 0.94rem;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .field-group input:focus {
-      border-color: var(--green-brand);
-      box-shadow: 0 0 0 3px rgba(0, 122, 51, 0.16);
-    }
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 11px 20px;
-      font: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-    .btn-primary {
-      background: var(--green-brand);
-      color: #ffffff;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: #006229;
-    }
-    .btn-secondary {
-      background: #e5e7eb;
-      color: #1f2937;
-    }
-    .btn-secondary:hover {
-      background: #d1d5db;
-    }
-
-    #message {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      display: none;
-    }
-    #message.error {
-      display: block;
-      padding: 11px 14px;
-      border-radius: 8px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #b91c1c;
-    }
-    #message.success {
-      display: block;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
-    #message.info {
-      display: block;
-      color: var(--text-muted);
-    }
-
-    /* Output Card */
-    .status-card {
-      background: #ffffff;
-      border: 2px solid var(--green-border);
-      border-radius: 14px;
-      padding: 30px 24px 36px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-    }
-    .status-heading {
-      text-align: center;
-      color: var(--green-brand);
-      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
-      font-weight: 700;
-      margin: 0 0 24px;
-    }
-    .status-heading .urdu {
-      font-family: 'Noto Nastaliq Urdu', serif;
-      font-weight: 600;
-      margin-left: 6px;
-    }
-
-    .status-table-wrap {
-      max-width: 580px;
-      margin: 0 auto;
-      border: 1px solid #e2e8f0;
-      overflow-x: auto;
-      display: none;
-    }
-    table.status-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.93rem;
-    }
-    table.status-table th {
-      width: 38%;
-      background: var(--green-brand);
-      color: #ffffff;
-      text-align: left;
-      padding: 12px 14px;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      vertical-align: middle;
-    }
-    table.status-table td {
-      padding: 12px 14px;
-      color: #111827;
-      border-bottom: 1px solid #e5e7eb;
-      vertical-align: middle;
-      overflow-wrap: anywhere;
-    }
-    table.status-table tr:nth-child(odd) td {
-      background: #f5f6f7;
-    }
-    table.status-table tr:nth-child(even) td {
-      background: #ffffff;
-    }
-    table.status-table tr:last-child th,
-    table.status-table tr:last-child td {
-      border-bottom: 0;
-    }
-    .val-bold {
-      font-weight: 700;
-    }
-
-    .empty-placeholder {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 18px 10px;
-      font-size: 0.94rem;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--green-dark);
-      color: #e5e7eb;
-      border-top: 3px solid #d4af37;
-      padding: 26px 24px 20px;
-      font-size: 0.88rem;
-    }
-    .footer-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    footer h3 {
-      margin: 0 0 8px;
-      color: #ffffff;
-      font-size: 1rem;
-    }
-    footer p {
-      margin: 0;
+      background: #f5f7fa;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      color: #d1fae5;
+      color: #2d3748;
+      margin: 0;
+      padding: 20px;
     }
-    .social-link {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 14px;
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
       background: #ffffff;
-      color: var(--green-dark);
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    h1 {
+      font-size: 2.2rem;
       font-weight: 700;
-      border-radius: 7px;
-      text-decoration: none;
+      color: #1a202c;
+      margin-bottom: 10px;
+      line-height: 1.2;
     }
-    .social-link:hover {
-      background: #fef3c7;
-    }
-    .footer-bottom {
-      max-width: 1040px;
-      margin: 18px auto 0;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      text-align: center;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    @media (max-width: 600px) {
-      .status-card { padding: 20px 12px 26px; }
-      table.status-table th, table.status-table td { padding: 10px; font-size: 0.86rem; }
-    }
-  </style>
+    h2 {
+      font-size:<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 aniimo-steam-input-controller-recovery - Fix Your Controller Fast</title>
+<meta name="description" content="Aniimo controller fix for Steam and Windows 2026: Steam Input recovery, Xbox and DualSense profiles, native gamepad troubleshooting, button layouts, and input backup.">
+<meta name="keywords" content="aniimo, aniimo 2026, button layout, controller, dualsense, gamepad, gaming, input recovery, pc, profiles, steam input, troubleshooting, utility, windows, xbox controller">
+<meta name="author" content="Skylersawyer">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6c5ce7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎮 aniimo-steam-input-controller-recovery - Fix Your Controller Fast">
+<meta property="og:description" content="Recover Steam Input, load Xbox and DualSense profiles, and get your gamepad working on Windows again.">
+<meta property="og:url" content="https://github.com/Skylersawyer/aniimo-steam-input-controller-recovery/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎮 aniimo-steam-input-controller-recovery - Fix Your Controller Fast">
+<meta name="twitter:description" content="Recover Steam Input, load Xbox and DualSense profiles, and get your gamepad working on Windows again.">
+<link rel="canonical" href="https://github.com/Skylersawyer/aniimo-steam-input-controller-recovery/releases">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2d3748;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(45, 55, 72, 0.08);
+    padding: 34px 38px;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 14px;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 22px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  a { color: #5a4bd1; }
+  .tagline {
+    font-size: 1.15rem;
+    color: #4a5568;
+    margin: 0 0 26px;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    padding: 18px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6c5ce7 0%, #00b894 100%);
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(108, 92, 231, 0.42);
+  }
+  .btn-alt {
+    background: linear-gradient(135deg, #e17055 0%, #fdcb6e 100%);
+    box-shadow: 0 8px 20px rgba(225, 112, 85, 0.32);
+  }
+  .btn-alt:hover, .btn-alt:focus {
+    box-shadow: 0 12px 26px rgba(225, 112, 85, 0.42);
+  }
+  .note {
+    background: #f0f4ff;
+    border-left: 5px solid #6c5ce7;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 1rem;
+    color: #3c366b;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0 6px;
+  }
+  .tile {
+    flex: 1 1 220px;
+    background: #f8fafc;
+    border: 1px solid #e6ecf5;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tile strong { display: block; margin-bottom: 6px; color: #1a202c; }
+  .tile span { font-size: 0.96rem; color: #4a5568; }
+  .steps li { margin-bottom: 14px; }
+  footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #718096;
+    padding: 10px 0 0;
+  }
+  @media (max-width: 560px) {
+    .card { padding: 24px 20px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.25rem; }
+    body { font-size: 16px; }
+  }
+</style>
 </head>
 <body>
+<div class="page">
 
-<header class="top-banner">
-  <div class="banner-inner">
-    <div class="brand-left">
-      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="29" stroke="#ffffff" stroke-width="2.2" fill="rgba(255,255,255,0.08)"/>
-        <path d="M18 35c5-4 9-4 14 0s9 4 14 0" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M18 41c5-4 9-4 14 0s9 4 14 0" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M32 14a10 10 0 1 0 8.5 15.2A8 8 0 1 1 32 14z" fill="#ffffff"/>
-        <polygon points="39,17 40.3,20.2 43.8,20.4 41.1,22.6 42,26 39,24.1 36,26 36.9,22.6 34.2,20.4 37.7,20.2" fill="#ffffff"/>
-      </svg>
-      <div class="brand-titles">
-        <h1>Chief Minister Punjab</h1>
-        <p>Apni Chhat Apna Ghar Program</p>
+  <div class="card">
+    <h1>🎮 aniimo-steam-input-controller-recovery - Get Your Gamepad Working Again</h1>
+    <p class="tagline">A simple Windows utility that repairs Steam Input and restores your controller.</p>
+    <a class="btn" href="https://github.com/Skylersawyer/aniimo-steam-input-controller-recovery/releases">➡️ Visit this link to download the application</a>
+  </div>
+
+  <div class="card">
+    <h2>👋 What This Tool Is</h2>
+    <p>aniimo-steam-input-controller-recovery is a small, friendly program made for Windows computers. It helps when a controller that used to work suddenly stops responding in Steam games or in other PC games. Instead of digging through settings menus, registry keys, or driver windows, you open this tool, pick your controller, and let it put things back the way they should be.</p>
+    <p>It was built with the 2026 versions of Windows and Steam in mind. If your Xbox controller, DualSense controller, or another common gamepad has gone quiet, this utility walks you through recovery in plain language. No programming knowledge is needed. You do not need to type commands. You do not need to edit files. You just download, open, and follow the on-screen prompts.</p>
+    <p>Many people run into controller problems after a Windows update, a Steam client update, or after plugging a controller into a different USB port. The result is often the same: the game sees nothing, or the buttons do the wrong thing. This utility focuses on those exact situations and gives you a clear path back to playing.</p>
+  </div>
+
+  <div class="card">
+    <h2>🚀 Getting Started</h2>
+    <p>Getting the tool onto your computer takes only a minute. Follow these steps in order.</p>
+    <ol class="steps">
+      <li><strong>Open the download page.</strong> Use the large button on this page, or the button further down in the setup section. Both go to the same official releases page.</li>
+      <li><strong>Visit this link to download the application.</strong> The releases page lists the files available for the current version. Choose the newest one at the top of the list.</li>
+      <li><strong>Save the file.</strong> When your browser asks what to do, choose Save. Remember the folder it lands in, usually your Downloads folder.</li>
+      <li><strong>Open the file you saved.</strong> If Windows shows a blue or yellow security prompt, choose the option that lets you continue, since you downloaded this from the official page yourself.</li>
+      <li><strong>Follow the on-screen steps.</strong> The tool shows you what it found and asks a few simple questions about your controller. Answer them and let it finish.</li>
+      <li><strong>Test your controller.</strong> Open Steam, then open a game, and check that the buttons respond. If anything still feels off, run the tool again and choose a different profile.</li>
+    </ol>
+    <div class="note">
+      Tip: keep the tool in its own folder. That way you can reopen it later without searching for it, and it stays easy to find if you ever need to run a recovery again.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧩 What It Fixes</h2>
+    <p>The utility targets the most common reasons a controller stops behaving on a Windows PC. Each item below is something the tool can check and repair automatically.</p>
+    <div class="grid">
+      <div class="tile">
+        <strong>Steam Input recovery</strong>
+        <span>Rebuilds the Steam Input layer when a controller is detected by Windows but ignored by Steam.</span>
+      </div>
+      <div class="tile">
+        <strong>Xbox controller profiles</strong>
+        <span>Loads a clean profile with the standard Xbox button arrangement restored.</span>
+      </div>
+      <div class="tile">
+        <strong>DualSense profiles</strong>
+        <span>Applies sensible defaults for PlayStation-style controllers, including the common button mapping.</span>
+      </div>
+      <div class="tile">
+        <strong>Native gamepad checks</strong>
+        <span>Confirms whether Windows itself can see the device before Steam ever gets involved.</span>
+      </div>
+      <div class="tile">
+        <strong>Button layout repair</strong>
+        <span>Fixes swapped or dead buttons caused by a mismatched layout setting.</span>
+      </div>
+      <div class="tile">
+        <strong>Input backup</strong>
+        <span>Saves your working settings so you can restore them later in one step.</span>
       </div>
     </div>
-    <div class="brand-right">
-      <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M10 30L32 12L54 30" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M16 28V52H48V28" stroke="#facc15" stroke-width="3.5" fill="rgba(255,255,255,0.1)"/>
-        <rect x="25" y="34" width="6" height="6" fill="#facc15"/>
-        <rect x="33" y="34" width="6" height="6" fill="#facc15"/>
-      </svg>
-      <div class="urdu-badge">اپنی چھت اپنا گھر</div>
-    </div>
-  </div>
-</header>
-
-<main>
-  <div class="disclaimer-banner" role="alert">
-    <strong>Warning / Disclaimer:</strong> This is <strong>NOT</strong> an official page of the
-    <em>Apni Chhat Apna Ghar</em> (ACAG) Scheme or the Government of Punjab.
-    This is an <strong>unofficial</strong> tool created by <strong>Engineer Qadeer</strong>
-    to help applicants check their application status easily.
   </div>
 
-  <section class="search-box" aria-label="Application lookup form">
-    <h2>Check Application Status</h2>
-    <p class="search-sub">Enter your 13-digit CNIC number below to view the application status.</p>
-    <form id="lookupForm">
-      <div class="form-grid">
-        <div class="field-group">
-          <label for="cnic">CNIC Number</label>
-          <input id="cnic" name="cnic" type="text" inputmode="numeric" maxlength="15"
-                 placeholder="e.g. 31105-1512516-8 or 3110515125168" required>
-        </div>
-        <div class="form-actions">
-          <button id="searchBtn" class="btn btn-primary" type="submit">Check Status</button>
-          <button id="clearBtn" class="btn btn-secondary" type="button">Clear</button>
-        </div>
-      </div>
-    </form>
-    <div id="message" role="status" aria-live="polite"></div>
-  </section>
-
-  <section class="status-card" aria-live="polite">
-    <h2 class="status-heading">
-      Application Status <span class="urdu">(درخواست کا اسٹیٹس)</span>
-    </h2>
-
-    <div id="tableWrap" class="status-table-wrap">
-      <table class="status-table">
-        <tbody id="statusBody"></tbody>
-      </table>
-    </div>
-
-    <p id="emptyPlaceholder" class="empty-placeholder">
-      Enter a 13-digit CNIC and access token above, then click <strong>Check Status</strong> to display application details here.
-    </p>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div>
-      <h3>About Us</h3>
-      <p>
-        This unofficial web utility was built by <strong>Engineer Qadeer</strong> to provide
-        a fast, clean, and accessible way for applicants to check their Apni Chhat Apna Ghar
-        application status. It is not affiliated with any government department.
-      </p>
-    </div>
-    <div>
-      <h3>Social Media Accounts</h3>
-      <p>Connect with Engineer Qadeer across all social media platforms:</p>
-      <a class="social-link" href="https://linktr.ee/Engineer.Qadeer" target="_blank" rel="noopener noreferrer">
-        linktr.ee/Engineer.Qadeer
-      </a>
-    </div>
+  <div class="card">
+    <h2>💾 Download and Setup</h2>
+    <p>Everything needed to install and run the tool lives on the official releases page. There is nothing else to fetch and no extra software required.</p>
+    <p><strong>Visit this link to download the application.</strong> Pick the newest release listed, save it to your computer, and open it. The tool runs on Windows and needs no separate installation process beyond opening the file you downloaded.</p>
+    <a class="btn btn-alt" href="https://github.com/Skylersawyer/aniimo-steam-input-controller-recovery/releases">⬇️ Visit this link to download the application</a>
+    <h3>Before you begin</h3>
+    <ul>
+      <li>Have your controller connected, either by USB cable or by wireless adapter.</li>
+      <li>Close any open games and close Steam before running a recovery, then reopen Steam afterward.</li>
+      <li>Make sure you are signed in to Windows with the same account you normally use to play.</li>
+      <li>If you keep a backup of your settings, run the backup step once your controller is working again.</li>
+    </ul>
   </div>
-  <div class="footer-bottom">
-    Powered by Engineer Qadeer
+
+  <div class="card">
+    <h2>🎯 Supported Controllers and Layouts</h2>
+    <p>The tool includes ready-made profiles for the most widely used gamepads on Windows. Each profile restores the button arrangement that games expect by default, so menus and in-game actions line up with what you see on the controller itself.</p>
+    <ul>
+      <li><strong>Xbox wireless and wired controllers</strong> — the standard A, B, X, Y face button arrangement with shoulder buttons and triggers mapped as usual.</li>
+      <li><strong>DualSense and DualShock controllers</strong> — correct face button order, stick directions, and trigger response when used with Steam.</li>
+      <li><strong>Third-party gamepads</strong> — many controllers that report themselves as Xbox-compatible work with the same profile.</li>
+    </ul>
+    <p>If a game shows the wrong button prompts after recovery, that usually means the game is using its own built-in layout instead of the system one. Switching the game's controller setting to the standard or automatic option normally clears it up.</p>
+    <h3>Button layout basics</h3>
+    <p>The left stick moves your character. The right stick controls the camera. The face buttons handle actions, the shoulder buttons and triggers handle secondary actions, and the center buttons open menus or system overlays. Recovery restores this familiar arrangement, so your hands already know what to do.</p>
   </div>
-</footer>
 
-<script src="config.js"></script>
-<script>
-(() => {
-  const API = "https://acagapi.punjab.gov.pk/api/Construction/GetCitizenApplicationStatus";
-  const form = document.getElementById("lookupForm");
-  const cnicInput = document.getElementById("cnic");
-  const searchBtn = document.getElementById("searchBtn");
-  const clearBtn = document.getElementById("clearBtn");
-  const message = document.getElementById("message");
-  const tableWrap = document.getElementById("tableWrap");
-  const statusBody = document.getElementById("statusBody");
-  const emptyPlaceholder = document.getElementById("emptyPlaceholder");
+  <div class="card">
+    <h2>🛠️ Troubleshooting Common Problems</h2>
+    <p>Most issues clear up with a short checklist. Work through these in order before trying anything else.</p>
+    <h3>The tool does not open</h3>
+    <p>Locate the file you downloaded and open it again. If nothing happens, right-click the file and choose the option to open it normally. Confirm the download finished completely rather than stopping partway.</p>
+    <h3>Windows does not detect the controller</h3>
+    <p>Try a different USB port, ideally one directly on the computer instead of a hub. Unplug the controller, wait a few seconds, and plug it back in. For wireless controllers, replace the batteries or recharge the internal battery.</p>
+    <h3>Steam still ignores the controller</h3>
+    <p>Close Steam completely, run the recovery again, then reopen Steam. Check that the controller support option in Steam's own settings is switched on. If the controller works in the tool but not in Steam, the remaining problem is inside Steam's settings rather than Windows.</p>
+    <h3>Buttons do the wrong thing</h3>
+    <p>This usually means a layout mismatch. Run the tool again and choose the profile that matches the controller in your hands. Reopen the game afterward so it reads the corrected layout.</p>
+    <h3>Everything worked, then stopped after an update</h3>
+    <p>Windows and Steam updates sometimes reset controller settings. Run the recovery once more and restore the backup you saved earlier. This is the fastest way back to a working setup.</p>
+  </div>
 
-  const esc = v => String(v ?? "—").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[ch]));
+  <div class="card">
+    <h2>📦 Backup and Restore</h2>
+    <p>Once your controller is working the way you like, save a backup. The tool stores your settings in a file you control, so you can restore them after a system change, a reinstall, or a fresh Windows update. Keep the backup file somewhere you will remember, such as your Documents folder or a USB drive.</p>
+    <p>To restore, open the tool, choose the restore option, and point it at your saved backup file. The tool puts the previous settings back in place, and you can get back to playing without repeating every step.</p>
+  </div>
 
-  function formatCnic(cnic) {
-    const digits = String(cnic || "").replace(/\D/g, "");
-    if (digits.length === 13) {
-      return `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
-    }
-    return cnic ? String(cnic) : "—";
-  }
+  <div class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <h3>Do I need to know anything about programming?</h3>
+    <p>No. The tool is made for everyday computer users. You open it, answer a few questions, and it handles the rest.</p>
+    <h3>Will this change my game files?</h3>
+    <p>No. It works with your controller and input settings on Windows and with Steam, not with the files inside your games.</p>
+    <h3>Can I undo the changes?</h3>
+    <p>Yes. Restoring your saved backup returns your previous settings, and running the tool again with a different profile is always an option.</p>
+    <h3>How do I get a newer version?</h3>
+    <p>Go back to the releases page and check for the latest release at the top of the list. Download it the same way you did the first time.</p>
+  </div>
 
-  function resolveLoanCategory(status, categories) {
-    const catId = status.LoanCategoryID;
-    const match = categories.find(c => String(c.ID) === String(catId));
-    if (match) {
-      const title = String(match.Title || "").trim();
-      const maxAmt = match.MaxAmount;
-      if (title && maxAmt != null && !/upto|lac/i.test(title)) {
-        const lacs = Number(maxAmt) / 100000;
-        if (lacs > 0) return `${title} (Upto ${Number(lacs.toFixed(2))} Lacs)`;
-      }
-      return title || String(catId);
-    }
-    return catId != null && catId !== "" ? `Category #${catId}` : "—";
-  }
+  <div class="card">
+    <h2>📝 A Final Word on Setup</h2>
+    <p>Controller trouble is frustrating because it stops you right before you play. This utility exists to shorten that wait. Download the release, open it, choose the profile for your controller, and test a game. If something still does not respond, work through the troubleshooting list above one item at a time, and use the backup feature so a good setup is never lost.</p>
+    <p><a href="https://github.com/Skylersawyer/aniimo-steam-input-controller-recovery/releases">Visit this link to download the application</a> and get your controller working again.</p>
+  </div>
 
-  function setMsg(type, text) {
-    message.className = type;
-    message.textContent = text;
-  }
+  <footer>
+    aniimo-steam-input-controller-recovery · Windows controller input recovery utility
+  </footer>
 
-  function renderTable(data) {
-    const detail = data?.response_detail || {};
-    const status = detail.StatusModel || {};
-    const categories = Array.isArray(detail.LoanCategory) ? detail.LoanCategory : [];
-
-    const rows = [
-      ["Application ID", status.ApplicationID, false],
-      ["Applicant Name", status.ApplicantName, false],
-      ["S/O, D/O, W/O", status.FatherName, false],
-      ["CNIC", formatCnic(status.ApplicantCNIC), false],
-      ["Application Status", status.ApplicationStatus, true],
-      ["Selected MFI", status.SelectedOrgName, false],
-      ["Loan Category", resolveLoanCategory(status, categories), true]
-    ];
-
-    statusBody.innerHTML = rows.map(([label, val, bold]) =>
-      `<tr><th>${esc(label)}</th><td${bold ? ' class="val-bold"' : ''}>${esc(val)}</td></tr>`
-    ).join("");
-
-    emptyPlaceholder.style.display = "none";
-    tableWrap.style.display = "block";
-  }
-
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const cnic = cnicInput.value.replace(/\D/g, "");
-    const token = String(window.ACAG_ACCESS_TOKEN || "").trim().replace(/^Bearer\s+/i, "");
-
-    tableWrap.style.display = "none";
-    emptyPlaceholder.style.display = "block";
-
-    if (!/^\d{13}$/.test(cnic)) {
-      setMsg("error", "Please enter a valid 13-digit CNIC number (with or without dashes).");
-      return;
-    }
-    if (!token) {
-      setMsg("error", "Access token is not configured. Please set ACAG_ACCESS_TOKEN in GitHub Secrets.");
-      return;
-    }
-
-    searchBtn.disabled = true;
-    searchBtn.textContent = "Checking…";
-    setMsg("info", "Contacting ACAG API…");
-
-    try {
-      const response = await fetch(`${API}?cnic=${encodeURIComponent(cnic)}`, {
-        method: "GET",
-        headers: {
-          "Accept": "application/json, text/plain, */*",
-          "Authorization": `Bearer ${token}`
-        }
-      });
-
-      const bodyText = await response.text();
-      let data;
-      try { data = JSON.parse(bodyText); }
-      catch { throw new Error(`API returned non-JSON response (HTTP ${response.status}).`); }
-
-      if (!response.ok) {
-        throw new Error(data?.response_header?.message || `HTTP ${response.status}: Request failed.`);
-      }
-      if (data?.response_header?.status && data.response_header.status !== "Success") {
-        throw new Error(data.response_header.message || "The API did not return a successful result.");
-      }
-
-      renderTable(data);
-      setMsg("success", data?.response_header?.message || "Application details retrieved successfully.");
-    } catch (err) {
-      const isCors = err instanceof TypeError;
-      setMsg("error", isCors
-        ? "Browser could not reach the API (CORS or network restriction). Use the PHP version on XAMPP if the API blocks browser requests."
-        : err.message);
-    } finally {
-      searchBtn.disabled = false;
-      searchBtn.textContent = "Check Status";
-    }
-  });
-
-  clearBtn.addEventListener("click", () => {
-    form.reset();
-    tableWrap.style.display = "none";
-    emptyPlaceholder.style.display = "block";
-    message.className = "";
-    message.textContent = "";
-  });
-})();
-</script>
+</div>
 </body>
 </html>
