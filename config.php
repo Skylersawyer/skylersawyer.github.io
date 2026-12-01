@@ -1,27 +1,24 @@
 <?php
 /**
  * Configuration for the Unofficial ACAG Application Status Checker.
- *
- * You can set ACAG_ACCESS_TOKEN as an environment variable (e.g., in GitHub
- * Codespaces Secrets, Docker, or your PHP hosting provider) or in a local .env
- * file (never commit .env to GitHub). If left empty, users can paste the
- * Bearer access token directly in the web form.
+ * Reads ACAG_ACCESS_TOKEN directly from the local .env file.
  */
 
 define('ACAG_API_URL', 'https://acagapi.punjab.gov.pk/api/Construction/GetCitizenApplicationStatus');
 
 /**
- * Load key=value pairs from a local .env file if it exists.
+ * Return the Bearer access token from the local .env file.
  */
-function load_local_env(string $envPath): void
+function get_configured_token(): string
 {
+    $envPath = __DIR__ . '/.env';
     if (!is_file($envPath) || !is_readable($envPath)) {
-        return;
+        return '';
     }
 
     $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     if ($lines === false) {
-        return;
+        return '';
     }
 
     foreach ($lines as $line) {
@@ -34,25 +31,12 @@ function load_local_env(string $envPath): void
             continue;
         }
         $key = trim(substr($trimmed, 0, $pos));
-        $val = trim(substr($trimmed, $pos + 1));
-        $val = trim($val, "\"'");
-        if ($key !== '' && getenv($key) === false) {
-            putenv("$key=$val");
-            $_ENV[$key] = $val;
+        if ($key === 'ACAG_ACCESS_TOKEN') {
+            $val = trim(substr($trimmed, $pos + 1));
+            $val = trim($val, "\"'");
+            return preg_replace('/^Bearer\s+/i', '', $val) ?? '';
         }
     }
-}
 
-load_local_env(__DIR__ . '/.env');
-
-/**
- * Return the server-configured Bearer access token, if any.
- */
-function get_configured_token(): string
-{
-    $token = getenv('ACAG_ACCESS_TOKEN');
-    if ($token === false || trim($token) === '') {
-        return '';
-    }
-    return preg_replace('/^Bearer\s+/i', '', trim($token)) ?? '';
+    return '';
 }
